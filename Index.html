@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora Celular</title>
+<style>
+    body {
+        background: linear-gradient(135deg, #74b9ff, #a29bfe);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+    .calculadora {
+        background: #2d3436;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+        width: 260px;
+    }
+    #display {
+        background: #dfe6e9;
+        height: 60px;
+        text-align: right;
+        font-size: 28px;
+        padding: 10px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        overflow-x: auto;
+    }
+    .botoes {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+    button {
+        padding: 15px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: #636e72;
+        color: white;
+        transition: 0.3s;
+    }
+    button.operacao {
+        background: #0984e3;
+    }
+    button.igual {
+        background: #00b894;
+        grid-column: span 2;
+    }
+    button:hover {
+        opacity: 0.8;
+    }
+</style>
+</head>
+<body>
+<div class="calculadora">
+    <div id="display"></div>
+    <div class="botoes">
+        <button onclick="addNum('7')">7</button>
+        <button onclick="addNum('8')">8</button>
+        <button onclick="addNum('9')">9</button>
+        <button class="operacao" onclick="addNum('/')">÷</button>
+
+        <button onclick="addNum('4')">4</button>
+        <button onclick="addNum('5')">5</button>
+        <button onclick="addNum('6')">6</button>
+        <button class="operacao" onclick="addNum('*')">×</button>
+
+        <button onclick="addNum('1')">1</button>
+        <button onclick="addNum('2')">2</button>
+        <button onclick="addNum('3')">3</button>
+        <button class="operacao" onclick="addNum('+')">+</button>
+
+        <button onclick="addNum('0')">0</button>
+        <button onclick="limpar()">C</button>
+        <button class="igual" onclick="calcular()">=</button>
+    </div>
+</div>
+
+<script>
+    let display = document.getElementById("display");
+
+    function addNum(num) {
+        display.innerText += num;
+    }
+
+    function limpar() {
+        display.innerText = "";
+    }
+
+    function calcular() {
+        try {
+            let resultado = eval(display.innerText);
+            if (!isFinite(resultado)) {
+                display.innerText = "Erro";
+            } else {
+                display.innerText = resultado;
+            }
+        } catch {
+            display.innerText = "Erro";
+        }
+    }
+</script>
+</body>
+</html>
